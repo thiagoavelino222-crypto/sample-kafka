@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shipping-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shipping-consumer
+  template:
+    metadata:
+      labels:
+        app: shipping-consumer
+    spec:
+      containers:
+      - name: shipping-consumer
+        image: kafka-ecommerce:latest
+        imagePullPolicy: Never
+        command: ["python", "shipping_consumer.py"]
+        env:
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka:9092"
